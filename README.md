@@ -10,6 +10,8 @@ A full-stack MERN application that connects pet adopters with shelters. PawHome 
 | Backend API | [PawHome API](https://pawhome-backend-4f68.onrender.com) |
 | API Health Check | [Check API Status](https://pawhome-backend-4f68.onrender.com/api/health) |
 
+[View Database ER Diagram](docs/database-erd.md)
+
 ## ✨ Key Features
 
 - **Role-based access:** Adopter, Shelter, and Admin accounts.
