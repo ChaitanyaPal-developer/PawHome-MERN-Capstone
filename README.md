@@ -7,8 +7,7 @@ A full-stack MERN application that connects pet adopters with shelters. PawHome 
 | Service | Link |
 |---|---|
 | Frontend | [PawHome – Live Website](https://pawhome-frontend.onrender.com) |
-| Backend API | [PawHome API](https://pawhome-backend-4f68.onrender.com) |
-| API Health Check | [Check API Status](https://pawhome-backend-4f68.onrender.com/api/health) |
+| Backend API Health | [Check Backend Status](https://pawhome-backend-4f68.onrender.com/api/health) |
 
 [View Database ER Diagram](docs/database-erd.md)
 
