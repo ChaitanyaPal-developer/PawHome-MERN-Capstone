@@ -1,83 +1,178 @@
-# PawHome – Pet Adoption Portal (MERN)
+# 🐾 PawHome – Pet Adoption Portal
 
-A MERN capstone starter implementation for the supplied topic 15 requirements:
-- Roles: adopter, shelter, admin
-- Pet CRUD, species/breed/age filters, vaccination status and photo URL
-- Adoption applications: pending, approved, rejected
-- Per-user favourites
-- Shelter analytics using MongoDB aggregation
-- MVC backend, validation, bcrypt, JWT access + refresh tokens, RBAC,
-  indexes, central error handling, React Router, Context API and controlled forms
+A full-stack MERN application that connects pet adopters with shelters. PawHome provides a platform to discover pets, manage adoption applications, save favourites, and monitor shelter activities.
 
-## Prerequisites
-- Node.js 20+ and npm
-- MongoDB Community Server or a MongoDB Atlas connection
-- Git (optional)
+## 🌐 Live Application
 
-## 1. Configure and run the backend
+| Service | Link |
+|---|---|
+| Frontend | [PawHome – Live Website](https://pawhome-frontend.onrender.com) |
+| Backend API | [PawHome API](https://pawhome-backend-4f68.onrender.com) |
+| API Health Check | [Check API Status](https://pawhome-backend-4f68.onrender.com/api/health) |
+
+## ✨ Key Features
+
+- **Role-based access:** Adopter, Shelter, and Admin accounts.
+- **Pet Management:** Create, view, update, and delete pet listings.
+- **Pet Discovery:** Filter pets by species, breed, and age.
+- **Adoption Applications:** Submit applications and track their status.
+- **Favourites:** Save and manage favourite pets.
+- **Shelter Dashboard:** Manage listings and review adoption applications.
+- **Analytics:** View shelter statistics and adoption activity.
+- **Admin Dashboard:** Monitor users, pets, applications, and adoption statistics.
+- **Secure Authentication:** Password hashing, JWT access and refresh tokens, and role-based authorization.
+
+## 🛠️ Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React.js, Vite, React Router, Context API |
+| Backend | Node.js, Express.js |
+| Database | MongoDB Atlas, Mongoose |
+| Authentication | JWT, bcrypt |
+| Security | Helmet, CORS, Rate Limiting |
+| API Testing | Postman |
+| Deployment | Render |
+
+## 📁 Project Structure
+
+```text
+PawHome/
+├── backend/
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   └── server.js
+├── frontend/
+│   └── src/
+├── docs/
+│   ├── database-erd.md
+│   └── screenshots/
+├── postman/
+│   └── PawHome.postman_collection.json
+├── .gitignore
+└── README.md
+```
+
+## ⚙️ Installation and Setup
+
+### Prerequisites
+
+- Node.js 20 or later
+- npm
+- MongoDB Atlas account or local MongoDB installation
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/ChaitanyaPal-developer/PawHome-MERN-Capstone.git
+cd PawHome-MERN-Capstone
+```
+
+### 2. Configure the Backend
+
 ```bash
 cd backend
-cp .env.example .env
 npm install
+```
+
+Create a `.env` file using `.env.example` as a reference.
+
+Configure the required environment variables:
+
+- `MONGO_URI`
+- `JWT_ACCESS_SECRET`
+- `JWT_REFRESH_SECRET`
+- `CLIENT_URL`
+- `COOKIE_SECURE`
+
+For local HTTP development, set `COOKIE_SECURE=false`.
+
+Start the backend:
+
+```bash
 npm run dev
 ```
-Edit `.env` and set `MONGO_URI`, `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`,
-`CLIENT_URL`, and `COOKIE_SECURE` as appropriate. For local HTTP development,
-use `COOKIE_SECURE=false`.
 
-Backend runs at `http://localhost:5000`; health check: `GET /api/health`.
+Backend URL: `http://localhost:5000`
 
-## 2. Configure and run the frontend
-In a second terminal:
+Health check: `http://localhost:5000/api/health`
+
+### 3. Configure the Frontend
+
+Open a second terminal:
+
 ```bash
 cd frontend
-cp .env.example .env
 npm install
+```
+
+Create a `.env` file using `.env.example` as a reference.
+
+Set `VITE_API_URL` to:
+
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
+Start the frontend:
+
+```bash
 npm run dev
 ```
-Frontend runs at `http://localhost:5173`.
 
-## 3. Create the first admin
-Register a normal account in the app. Then, from `backend/`, run:
-```bash
-npm run make-admin -- your-email@example.com
-```
-This promotes that account to admin. Do not expose this script in production.
+Frontend URL: `http://localhost:5173`
 
-## 4. Main workflow
-1. Register as adopter or shelter (role selection is available on registration).
-2. A shelter adds pets from its dashboard.
-3. An adopter browses, filters, favourites and applies for a pet.
-4. The shelter reviews applications and approves/rejects them.
-5. Admin can view users and all pets, and change user roles.
+## 👥 Application Workflow
 
-## 5. API overview
-All routes are prefixed with `/api`.
-- Auth: `POST /auth/register`, `POST /auth/login`, `POST /auth/refresh`,
-  `POST /auth/logout`, `GET /auth/me`
-- Pets: `GET /pets`, `GET /pets/:id`, `POST /pets`, `PATCH /pets/:id`,
-  `DELETE /pets/:id`
-- Applications: `POST /applications`, `GET /applications/mine`,
-  `GET /applications/shelter`, `PATCH /applications/:id/status`
-- Favourites: `GET /favourites`, `POST /favourites/:petId`,
-  `DELETE /favourites/:petId`
-- Shelter analytics: `GET /analytics/shelter`
-- Admin: `GET /admin/overview`, `GET /admin/users`,
-  `PATCH /admin/users/:id/role`
+1. Register or log in as an adopter or shelter.
+2. Shelters create and manage pet listings.
+3. Adopters browse pets, apply for adoption, and save favourites.
+4. Shelters review applications and approve or reject them.
+5. Admins monitor platform activity and manage user roles.
 
-Protected endpoints require `Authorization: Bearer <accessToken>`.
-Refresh token is held in an HttpOnly cookie.
+## 🔌 API Documentation
 
-## 6. Postman
-Import `postman/PawHome.postman_collection.json`. First register/login and copy
-the returned `accessToken` into the collection's `accessToken` variable. For
-refresh/logout, Postman should retain the refresh cookie automatically when
-cookie handling is enabled.
+All API endpoints are prefixed with `/api`.
 
-## Notes
-- Pet photos are represented by URLs, as required by the topic; upload storage is
-  intentionally not included.
-- This is an educational capstone implementation. Before production use, add
-  rate limiting, email verification, CSRF protection appropriate to your
-  deployment, audit logging, stronger admin provisioning and security review.
-- Never commit `.env` or real secrets.
+| Module | Method | Endpoint |
+|---|---|---|
+| Health | GET | `/health` |
+| Register | POST | `/auth/register` |
+| Login | POST | `/auth/login` |
+| Refresh Token | POST | `/auth/refresh` |
+| Logout | POST | `/auth/logout` |
+| Current User | GET | `/auth/me` |
+| List Pets | GET | `/pets` |
+| Get Pet | GET | `/pets/:id` |
+| Create Pet | POST | `/pets` |
+| Update Pet | PATCH | `/pets/:id` |
+| Delete Pet | DELETE | `/pets/:id` |
+| List Favourites | GET | `/favourites` |
+| Add Favourite | POST | `/favourites/:petId` |
+| Remove Favourite | DELETE | `/favourites/:petId` |
+|
+
+## API Testing Screenshots
+
+The following screenshots demonstrate successful API testing using Postman.
+
+| Test | Screenshot |
+|---|---|
+| API Health Check | ![Health Check](docs/screenshots/01-api-health.png) |
+| Login Success | ![Login](docs/screenshots/02-login-success.png) |
+| Current User | ![Current User](docs/screenshots/03-current-user.png) |
+| List Pets | ![List Pets](docs/screenshots/04-list-pets.png) |
+| Get Pet Details | ![Pet Details](docs/screenshots/05-get-pet.png) |
+| Add Favourite | ![Add Favourite](docs/screenshots/06-add-favourite.png) |
+| List Favourites | ![Favourites](docs/screenshots/07-list-favourites.png) |
+| Apply for Pet | ![Apply for Pet](docs/screenshots/08-apply-for-pet.png) |
+| My Applications | ![My Applications](docs/screenshots/09-my-applications.png) |
+| Shelter Applications | ![Shelter Applications](docs/screenshots/10-shelter-applications.png) |
+| Approve Application | ![Approve Application](docs/screenshots/11-approve-application.png) |
+| Shelter Analytics | ![Shelter Analytics](docs/screenshots/12-shelter-analytics.png) |
+| Admin Overview | ![Admin Overview](docs/screenshots/13-admin-overview.png) |
+| Admin Users | ![Admin Users](docs/screenshots/14-admin-users.png) |
