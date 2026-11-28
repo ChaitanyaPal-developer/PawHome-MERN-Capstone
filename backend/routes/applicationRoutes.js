@@ -1,0 +1,11 @@
+import { Router } from 'express';
+import { applyForPet, myApplications, shelterApplications, updateApplicationStatus } from '../controllers/applicationController.js';
+import { protect } from '../middleware/authMiddleware.js';
+import { allowRoles } from '../middleware/roleMiddleware.js';
+const router = Router();
+router.use(protect);
+router.post('/', allowRoles('adopter'), applyForPet);
+router.get('/mine', allowRoles('adopter'), myApplications);
+router.get('/shelter', allowRoles('shelter', 'admin'), shelterApplications);
+router.patch('/:id/status', allowRoles('shelter', 'admin'), updateApplicationStatus);
+export default router;

@@ -1,0 +1,11 @@
+import { Router } from 'express';
+import { listPets, getPet, createPet, updatePet, deletePet } from '../controllers/petController.js';
+import { protect } from '../middleware/authMiddleware.js';
+import { allowRoles } from '../middleware/roleMiddleware.js';
+const router = Router();
+router.get('/', listPets);
+router.get('/:id', getPet);
+router.post('/', protect, allowRoles('shelter', 'admin'), createPet);
+router.patch('/:id', protect, allowRoles('shelter', 'admin'), updatePet);
+router.delete('/:id', protect, allowRoles('shelter', 'admin'), deletePet);
+export default router;

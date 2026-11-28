@@ -1,0 +1,10 @@
+import { Router } from 'express';
+import { listFavourites, addFavourite, removeFavourite } from '../controllers/favouriteController.js';
+import { protect } from '../middleware/authMiddleware.js';
+import { allowRoles } from '../middleware/roleMiddleware.js';
+const router = Router();
+router.use(protect, allowRoles('adopter'));
+router.get('/', listFavourites);
+router.post('/:petId', addFavourite);
+router.delete('/:petId', removeFavourite);
+export default router;
